@@ -207,7 +207,7 @@ a{color:#6B2623}a:hover{color:#8B3A2F}
 <h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,3.6vw,52px); line-height: 1.04; letter-spacing: -0.025em">Download our entire GTM playbook.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #F2EFEA">The exact system we use to grow podcasts on YouTube, X and LinkedIn, and turn one episode into 20-plus pieces.</p>
 </div>
-<a class="btn" id="pb-open" href="#" style="position: relative; flex: 0 0 auto; padding: 16px 32px; background: #FAF8F5; color: #6B2623; font-size: 19px">Download the playbook</a>
+<a class="btn" href="mailto:mok@mangofinds.com?subject=GTM playbook request" style="position: relative; flex: 0 0 auto; padding: 16px 32px; background: #FAF8F5; color: #6B2623; font-size: 19px">Download the playbook</a>
 </div>
 </section>
 
@@ -266,36 +266,6 @@ window.addEventListener("resize",onScroll);
 setActive(0);update();
 })();
 </script>
-<div id="lm-overlay" class="lm-overlay" aria-hidden="true">
-<div class="lm-modal" role="dialog" aria-modal="true" aria-labelledby="lm-title">
-<button class="lm-close" id="lm-close" aria-label="Close">&times;</button>
-<span class="cap eyebrow" style="color:#8B3A2F">GTM Playbook</span>
-<h3 id="lm-title" class="lm-h">Download our entire GTM playbook.</h3>
-<p class="lm-p">Drop your email and we will send you the full system we use to grow podcasts on YouTube, X and LinkedIn.</p>
-<form class="lm-form" id="lm-form">
-<input class="lm-input" id="lm-email" type="email" required placeholder="you@company.com" aria-label="Email address">
-<button class="lm-btn" type="submit">Send me the playbook</button>
-</form>
-<p class="lm-done" id="lm-done">Check your inbox, the playbook is on its way.</p>
-</div>
-</div>
-<script>
-(function(){
-var KEY="mf_playbook_popup_v1";
-var ov=document.getElementById("lm-overlay");
-if(!ov)return;
-var modal=ov.querySelector(".lm-modal");
-var closeBtn=document.getElementById("lm-close");
-var form=document.getElementById("lm-form");
-function dismissed(){try{return localStorage.getItem(KEY)==="1";}catch(e){return false;}}
-function remember(){try{localStorage.setItem(KEY,"1");}catch(e){}}
-function show(){ if(dismissed())return; ov.classList.add("show"); ov.setAttribute("aria-hidden","false"); }
-function hide(){ ov.classList.remove("show"); ov.setAttribute("aria-hidden","true"); }
-var idle;function arm(){clearTimeout(idle);if(dismissed())return;idle=setTimeout(show,5000);}["mousemove","scroll","keydown","touchstart","pointerdown"].forEach(function(ev){window.addEventListener(ev,arm,{passive:true});});arm();var opener=document.getElementById("pb-open");if(opener)opener.addEventListener("click",function(e){e.preventDefault();clearTimeout(idle);ov.classList.add("show");ov.setAttribute("aria-hidden","false");});
-if(closeBtn)closeBtn.addEventListener("click",function(){remember();hide();});
-ov.addEventListener("click",function(e){ if(e.target===ov){remember();hide();} });
-if(form)form.addEventListener("submit",function(e){ e.preventDefault(); modal.classList.add("sent"); remember(); setTimeout(hide,2600); });
-})();
-</script>
+
 </body>
 </html>
