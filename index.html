@@ -7,8 +7,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html{scroll-behavior:smooth}
-body{margin:0;font-family:"Times New Roman",Times,serif;background:#FAF8F5;color:#1D1612;transition:background-color .9s cubic-bezier(.4,0,.2,1)}
-@media (prefers-reduced-motion:reduce){body{transition:none}}
+body{margin:0;font-family:"Times New Roman",Times,serif;background:transparent;color:#1D1612}
+#bgwash{position:fixed;inset:0;z-index:-1;background:#FAF8F5;transition:background-color 1s cubic-bezier(.4,0,.2,1);pointer-events:none}
+@media (prefers-reduced-motion:reduce){#bgwash{transition:none}}
 a{color:#6B2623}a:hover{color:#8B3A2F}
 .btn{display:inline-block;border-radius:999px;text-decoration:none;line-height:1.1;transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(29,22,18,.5)}
@@ -96,9 +97,8 @@ a{color:#6B2623}a:hover{color:#8B3A2F}
 .stime{font-size:12px;color:#9A8F88;font-weight:400;margin-left:8px}
 .smsg{margin:8px 0 0;font-size:15px;line-height:1.42;color:#1D1612}
 .firstscreen{min-height:calc(100svh - 80px);display:flex;flex-direction:column}
-.grainy{position:relative}
-.grainy::after{content:"";position:absolute;inset:-4px;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='gf'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gf)'/%3E%3C/svg%3E");background-size:170px 170px;mix-blend-mode:overlay;opacity:.72;-webkit-mask-image:radial-gradient(circle 200px at var(--gx,-600px) var(--gy,-600px),rgba(0,0,0,0) 0,rgba(0,0,0,0) 32%,#000 100%);mask-image:radial-gradient(circle 200px at var(--gx,-600px) var(--gy,-600px),rgba(0,0,0,0) 0,rgba(0,0,0,0) 32%,#000 100%)}
-@media (prefers-reduced-motion:reduce){.grainy::after{-webkit-mask-image:none;mask-image:none;opacity:.38}}
+#grainlayer{position:fixed;inset:0;z-index:15;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='gf'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gf)'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:multiply;opacity:.5;-webkit-mask-image:radial-gradient(circle 190px at var(--gx,-600px) var(--gy,-600px),rgba(0,0,0,0) 0,rgba(0,0,0,0) 34%,#000 100%);mask-image:radial-gradient(circle 190px at var(--gx,-600px) var(--gy,-600px),rgba(0,0,0,0) 0,rgba(0,0,0,0) 34%,#000 100%)}
+@media (prefers-reduced-motion:reduce){#grainlayer{-webkit-mask-image:none;mask-image:none;opacity:.32}}
 .cap,.eyebrow,.navpill,.navpill a,.btn,.lpill,.cue,.stime,.sname,.worklbl,.reellbl,footer a{font-family:'Manrope',system-ui,-apple-system,sans-serif}
 .hmbtn{display:none;flex:0 0 auto;background:none;border:0;padding:8px;margin:-8px;cursor:pointer;color:#6B2623}.hmbtn svg{display:block}
 #mnav{display:none}
@@ -119,6 +119,8 @@ a{color:#6B2623}a:hover{color:#8B3A2F}
 </style>
 </head>
 <body>
+<div id="bgwash"></div>
+<div id="grainlayer"></div>
 <div style="min-height: 1080px; background: #FAF8F5; display: flex; flex-direction: column">
 
 <header style="position: sticky; top: 0; z-index: 20; background: rgba(250,248,245,0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(29,22,18,0.08)">
@@ -151,7 +153,7 @@ a{color:#6B2623}a:hover{color:#8B3A2F}
 <script>document.querySelectorAll('#mnav .sheet a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('mnav').classList.remove('open')})});</script>
 
 <div class="firstscreen"><main id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px clamp(20px,5vw,72px) 64px; text-align: center">
-<h1 class="rise grainy" style="margin: 0; font-weight: 400; font-size: clamp(46px,6.8vw,112px); line-height: 0.96; letter-spacing: -0.035em; max-width: 13ch; animation-delay: .06s">The <span style="color: #6B2623">GTM team</span> for your podcast.</h1>
+<h1 class="rise" style="margin: 0; font-weight: 400; font-size: clamp(46px,6.8vw,112px); line-height: 0.96; letter-spacing: -0.035em; max-width: 13ch; animation-delay: .06s">The <span style="color: #6B2623">GTM team</span> for your podcast.</h1>
 <p class="rise" style="margin: 0; font-size: clamp(19px,1.8vw,25px); line-height: 1.45; max-width: 28em; color: #4F443E; animation-delay: .16s">We grow and run your podcast on YouTube, X, and LinkedIn, and get it in front of the right people.</p>
 <div class="rise" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; animation-delay: .28s">
 <a class="btn" href="https://calendly.com/mok-mangofinds/30min" style="padding: 16px 30px; background: #6B2623; color: #FAF8F5; font-size: 19px">Book a call</a>
@@ -300,25 +302,25 @@ setActive(0);update();
 
 <script>
 (function(){
-  var h=document.querySelector('.grainy');
-  if(!h) return;
+  var g=document.getElementById('grainlayer');
+  if(!g) return;
   var raf=null,px=-600,py=-600;
-  function apply(){raf=null;h.style.setProperty('--gx',px+'px');h.style.setProperty('--gy',py+'px');}
-  h.addEventListener('pointermove',function(e){
-    var r=h.getBoundingClientRect();
-    px=e.clientX-r.left+4; py=e.clientY-r.top+4;
+  function apply(){raf=null;g.style.setProperty('--gx',px+'px');g.style.setProperty('--gy',py+'px');}
+  window.addEventListener('pointermove',function(e){
+    px=e.clientX; py=e.clientY;
     if(!raf) raf=requestAnimationFrame(apply);
-  });
-  h.addEventListener('pointerleave',function(){px=-600;py=-600;if(!raf) raf=requestAnimationFrame(apply);});
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){px=-600;py=-600;if(!raf) raf=requestAnimationFrame(apply);});
 })();
 (function(){
-  var map={top:'#FAF8F5',clients:'#F6EDE4',results:'#F1E4DC',work:'#EFE6E4',wins:'#F3E9E0',distribution:'#ECE3DD',playbook:'#F5ECE3',faq:'#F0E6DF',careers:'#FAF8F5'};
-  if(!('IntersectionObserver' in window)) return;
+  var bw=document.getElementById('bgwash');
+  var map={top:'#FAF8F5',clients:'#F4E7D4',results:'#EDD6C6',work:'#E3C7B9',wins:'#EBD5C0',distribution:'#DAC9BD',playbook:'#F1DFCC',faq:'#E7D1C0',careers:'#FAF8F5'};
+  if(!bw||!('IntersectionObserver' in window)) return;
   var els=Object.keys(map).map(function(id){return document.getElementById(id);}).filter(Boolean);
   if(!els.length) return;
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(en){
-      if(en.isIntersecting){var c=map[en.target.id];if(c) document.body.style.backgroundColor=c;}
+      if(en.isIntersecting){var c=map[en.target.id];if(c) bw.style.backgroundColor=c;}
     });
   },{rootMargin:'-45% 0px -45% 0px',threshold:0});
   els.forEach(function(e){io.observe(e);});
