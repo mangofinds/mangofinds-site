@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#FAF8F5;color:#1D1612;font-family:'Times New Roman',Times,serif;-webkit-font-smoothing:antialiased}
-.mono,.cap,.eyebrow,.btn,.navpill,.metric-lbl,.sub,.chip,.ftr a,.backlink,.perf-meta,.clip-row{font-family:'Manrope',system-ui,-apple-system,sans-serif}
+.cap,.eyebrow,.btn,.metric-lbl,.sub,.chip,.ftr a,.backlink,.perf-meta,.clip-row,.statbar .lbl,.statbar .delta,.rel .meta,.quote-meta{font-family:'Manrope',system-ui,-apple-system,sans-serif}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
 header{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(29,22,18,.08)}
@@ -20,30 +20,35 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.88);-webkit
 .backlink:hover{opacity:1;color:#6B2623}
 .btn{display:inline-block;text-decoration:none;border-radius:999px;background:#6B2623;color:#FAF8F5;padding:12px 24px;font-size:15px;font-weight:600}
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8B3A2F;font-weight:600}
-section{padding:clamp(52px,7vw,96px) 0}
-.hero h1{font-weight:400;font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.03em;margin:18px 0 0}
-.hero .sub{font-size:clamp(17px,1.7vw,20px);line-height:1.55;max-width:620px;margin:22px 0 0;color:#4a3f39}
-.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.chip{border:1px solid rgba(29,22,18,.14);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;background:#F2EFEA}
-.chip b{color:#6B2623}
-.sechead{display:flex;flex-direction:column;gap:12px;margin-bottom:38px}
+section{padding:clamp(48px,6vw,88px) 0}
+.hero{padding-top:clamp(40px,5vw,64px);padding-bottom:0}
+.hero h1{font-weight:400;font-size:clamp(36px,5.6vw,68px);line-height:1.04;letter-spacing:-.03em;margin:16px 0 0;max-width:15ch}
+.hero .sub{font-size:clamp(17px,1.7vw,20px);line-height:1.55;max-width:600px;margin:22px 0 0;color:#4a3f39}
+.statbar{background:#1D1612;border-radius:22px;margin:clamp(36px,4vw,52px) 0 0;padding:clamp(28px,3.4vw,40px) clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:28px}
+.statbar .cell{color:#FAF8F5}
+.statbar .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b9a59c;font-weight:600}
+.statbar .big{font-size:clamp(40px,5vw,62px);color:#CBE04E;letter-spacing:-.03em;line-height:1.02;margin-top:10px}
+.statbar .delta{font-size:14px;font-weight:600;color:#e7e2d8;margin-top:8px}
+.sechead{display:flex;flex-direction:column;gap:12px;margin-bottom:34px}
 .sechead h2{font-weight:400;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.02em}
 .sechead h2 i{color:#6B2623}
+.lede{font-size:clamp(18px,1.9vw,22px);line-height:1.55;max-width:760px;color:#2c2420}
+.lede b{color:#6B2623;font-weight:400}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
 .card{background:#fff;border:1px solid rgba(29,22,18,.08);border-radius:18px;padding:28px}
-.card h3{font-weight:400;font-size:24px;letter-spacing:-.01em;margin-bottom:12px}
+.card h3{font-weight:400;font-size:23px;letter-spacing:-.01em;margin-bottom:12px}
 .card p{font-size:16px;line-height:1.55;color:#4a3f39}
 .card ul{margin:12px 0 0 18px}
 .card li{font-size:15px;line-height:1.6;color:#4a3f39;margin-bottom:5px}
-.obj-num{font-size:13px;letter-spacing:.14em;color:#8B3A2F;font-weight:600;font-family:'Manrope',sans-serif;margin-bottom:10px}
+.step-num{font-size:13px;letter-spacing:.14em;color:#8B3A2F;font-weight:600;font-family:'Manrope',sans-serif;margin-bottom:10px}
 .ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
-.ba-card{background:#1D1612;color:#FAF8F5;border-radius:18px;padding:30px 28px}
-.metric-lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b9a59c;font-weight:600}
+.ba-card{background:#fff;border:1px solid rgba(29,22,18,.08);border-radius:18px;padding:28px}
+.metric-lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a7f78;font-weight:600}
 .ba-row{display:flex;align-items:baseline;gap:14px;margin-top:16px;flex-wrap:wrap}
-.ba-before{font-size:30px;color:#7d726a;letter-spacing:-.02em}
+.ba-before{font-size:30px;color:#b3a9a2;letter-spacing:-.02em}
 .ba-arrow{color:#8B3A2F;font-size:22px}
-.ba-after{font-size:clamp(40px,4.4vw,56px);color:#CBE04E;letter-spacing:-.03em;line-height:1}
-.ba-delta{margin-top:12px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:600;color:#CBE04E}
+.ba-after{font-size:clamp(40px,4.4vw,56px);color:#6B2623;letter-spacing:-.03em;line-height:1}
+.ba-delta{margin-top:12px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:600;color:#8B3A2F}
 .perf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 .perf-card{background:#fff;border:1px solid rgba(29,22,18,.08);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
 .perf-views{font-size:clamp(34px,4vw,48px);color:#6B2623;letter-spacing:-.03em;line-height:1}
@@ -54,14 +59,25 @@ section{padding:clamp(52px,7vw,96px) 0}
 .clip-col .big{font-size:clamp(40px,4.4vw,56px);color:#6B2623;letter-spacing:-.03em;line-height:1;margin:6px 0 4px}
 .clip-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(29,22,18,.08);font-size:15px}
 .clip-row b{color:#1D1612}
+.quote{max-width:900px;margin:0 auto;text-align:center}
+.quote blockquote{font-size:clamp(26px,3.4vw,42px);line-height:1.28;letter-spacing:-.01em;color:#1D1612}
+.quote blockquote span{color:#6B2623}
+.quote-meta{margin-top:24px;font-size:15px;color:#4a3f39;font-weight:600}
+.quote-metric{margin-top:6px;font-size:14px;color:#8B3A2F;font-weight:600;font-family:'Manrope',sans-serif}
 .ctaband{background:#6B2623;color:#FAF8F5;border-radius:24px;padding:clamp(44px,6vw,72px);text-align:center;margin:0 auto;max-width:1120px}
 .ctaband h2{font-weight:400;font-size:clamp(30px,4vw,52px);letter-spacing:-.02em;line-height:1.05}
 .ctaband p{font-family:'Manrope',sans-serif;font-size:16px;color:#e8c9c4;margin:16px 0 28px}
 .ctaband .btn{background:#FAF8F5;color:#6B2623;padding:18px 44px;font-size:19px}
-.ftr{border-top:1px solid rgba(29,22,18,.08);padding:36px 0;margin-top:20px}
+.rel{display:block;text-decoration:none;max-width:1120px;margin:20px auto 0}
+.rel .inner{border:1px solid rgba(29,22,18,.12);border-radius:18px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;transition:border-color .15s}
+.rel:hover .inner{border-color:#6B2623}
+.rel .meta{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8B3A2F;font-weight:600}
+.rel .ttl{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.01em;margin-top:8px}
+.rel .arw{color:#6B2623;font-size:26px;flex:0 0 auto}
+.ftr{border-top:1px solid rgba(29,22,18,.08);padding:36px 0;margin-top:40px}
 .ftr .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 .ftr a{font-size:14px;text-decoration:none;color:#4a3f39}
-@media (max-width:640px){.hdr-right .backlink{display:none}.hero h1{font-size:40px}}
+@media (max-width:640px){.hdr-right .backlink{display:none}.hero h1{font-size:38px}.rel .inner{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -70,14 +86,28 @@ section{padding:clamp(52px,7vw,96px) 0}
 <div class="hdr-right"><a class="backlink" href="/#results">&larr; All case studies</a><a class="btn" href="https://calendly.com/mok-mangofinds/30min">Book a call</a></div>
 </div></header>
 <section class="hero"><div class="wrap">
-<span class="eyebrow">Case study / The Inside Show</span>
-<h1>From 40K to 242K views in 30 days.</h1>
-<p class="sub">Four episodes. One system. All organic. We rebranded and repackaged The Inside Show for YouTube and more than 5X'd its monthly views in a single month.</p>
-<div class="chips"><span class="chip"><b>+506%</b> views</span><span class="chip"><b>+452%</b> watch hours</span><span class="chip"><b>+504%</b> new subscribers</span></div>
+<span class="eyebrow">Case study &middot; The Inside Show &middot; Interview podcast</span>
+<h1>40K to 242K views in 30 days.</h1>
+<p class="sub">Four episodes. One system. All organic. Here is exactly what moved the numbers.</p>
+<div class="statbar"><div class="cell"><div class="lbl">Total views / 30 days</div><div class="big">242.9K</div><div class="delta">from 40.1K, +506%</div></div><div class="cell"><div class="lbl">Watch hours</div><div class="big">45.3K</div><div class="delta">from 8.2K, +452%</div></div><div class="cell"><div class="lbl">New subscribers</div><div class="big">+2,900</div><div class="delta">from +480, +504%</div></div></div>
 </div></section>
 
 <section><div class="wrap">
-<div class="sechead"><span class="eyebrow">The headline / 30 days</span><h2>Before and <i>after.</i></h2></div>
+<div class="sechead"><span class="eyebrow">The challenge</span><h2>Strong guests, <i>a stalled channel.</i></h2></div>
+<p class="lede">The Inside Show was booking serious guests and recording strong episodes, but the channel had plateaued. Across four episodes it was pulling around <b>40K views a month</b>, thumbnails blended into the feed, and new subscribers had slowed to a trickle. The ceiling was the packaging, not the content.</p>
+</div></section>
+
+<section style="background:#F2EFEA"><div class="wrap">
+<div class="sechead"><span class="eyebrow">What we did</span><h2>Rebrand, <i>test, multiply.</i></h2></div>
+<div class="grid3">
+<div class="card"><div class="step-num">01 &middot; Repackage</div><h3>Thumbnails built to stop the scroll</h3><p>We rebuilt the channel&rsquo;s look so a first-time viewer recognizes the show and clicks. Same guests, packaging that earns the view.</p></div>
+<div class="card"><div class="step-num">02 &middot; A/B test everything</div><h3>Let the data pick the winner</h3><p>We ran every thumbnail and title head to head inside YouTube, then shipped whichever one held the most watch time. No guessing.</p></div>
+<div class="card"><div class="step-num">03 &middot; Multiply</div><h3>Every episode, many shots</h3><p>Each episode became a stream of short and long-form clips, so one recording gets dozens of chances to get found.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sechead"><span class="eyebrow">The results &middot; 30 days</span><h2>Before and <i>after.</i></h2></div>
 <div class="ba">
 <div class="ba-card"><div class="metric-lbl">Total views</div><div class="ba-row"><span class="ba-before">40.1K</span><span class="ba-arrow">&rarr;</span><span class="ba-after">242.9K</span></div><div class="ba-delta">+506%</div></div>
 <div class="ba-card"><div class="metric-lbl">Watch hours</div><div class="ba-row"><span class="ba-before">8.2K</span><span class="ba-arrow">&rarr;</span><span class="ba-after">45.3K</span></div><div class="ba-delta">+452%</div></div>
@@ -86,53 +116,38 @@ section{padding:clamp(52px,7vw,96px) 0}
 </div></section>
 
 <section style="background:#F2EFEA"><div class="wrap">
-<div class="sechead"><span class="eyebrow">Subscriber growth / 28 days</span><h2>+3,024 new subscribers, <i>up 14%.</i></h2></div>
+<div class="sechead"><span class="eyebrow">Beyond the view count</span><h2>They subscribed, and <i>stayed longer.</i></h2></div>
 <div class="ba">
-<div class="ba-card"><div class="metric-lbl">Channel total</div><div class="ba-row"><span class="ba-before">21,094</span><span class="ba-arrow">&rarr;</span><span class="ba-after">24,118</span></div><div class="ba-delta">+3,024 in 28 days</div></div>
-</div>
-</div></section>
-
-<section><div class="wrap">
-<div class="sechead"><span class="eyebrow">Deeper engagement</span><h2>People watched <i>longer.</i></h2></div>
-<div class="ba">
+<div class="ba-card"><div class="metric-lbl">Subscriber total / 28 days</div><div class="ba-row"><span class="ba-before">21,094</span><span class="ba-arrow">&rarr;</span><span class="ba-after">24,118</span></div><div class="ba-delta">+3,024 (+14%)</div></div>
 <div class="ba-card"><div class="metric-lbl">Avg. view duration</div><div class="ba-row"><span class="ba-before">10:31</span><span class="ba-arrow">&rarr;</span><span class="ba-after">13:43</span></div><div class="ba-delta">+3 min 12 sec per viewer, per episode</div></div>
-<div class="ba-card"><div class="metric-lbl">Audience retention / 0:30 mark</div><div class="ba-row"><span class="ba-after">66%</span></div><div class="ba-delta">Still watching at 30 seconds, strong for the format</div></div>
-</div>
-</div></section>
-
-<section style="background:#F2EFEA"><div class="wrap">
-<div class="sechead"><span class="eyebrow">Thumbnail turnaround</span><h2>Same guests, <i>very different reach.</i></h2></div>
-<p class="sub" style="margin:0 0 30px">Before, episodes landed between 1.4K and 4.1K views. After the rebrand, the same calibre of guest pulled 30K to 96K. We also A/B tested every thumbnail and title inside YouTube to let the data pick the winner.</p>
-<div class="perf">
-<div class="perf-card"><span class="perf-views">96K</span><span class="perf-title">The Art of Bouncing Back From Your Failures with Sol Phenduka</span><span class="perf-meta">was averaging ~4K before</span></div>
-<div class="perf-card"><span class="perf-views">41K</span><span class="perf-title">From Township To Success: How He Built Tshepo</span><span class="perf-meta">1 month</span></div>
-<div class="perf-card"><span class="perf-views">31K</span><span class="perf-title">From Rags To Riches: Powerful Success Story Of DJ Sbu</span><span class="perf-meta">1 month</span></div>
+<div class="ba-card"><div class="metric-lbl">Retention at 0:30</div><div class="ba-row"><span class="ba-after">66%</span></div><div class="ba-delta">Still watching at 30 seconds, strong for the format</div></div>
 </div>
 </div></section>
 
 <section><div class="wrap">
-<div class="sechead"><span class="eyebrow">One episode, many shots on goal</span><h2>Every episode <i>multiplied.</i></h2></div>
+<div class="sechead"><span class="eyebrow">One episode, many shots on goal</span><h2>Clips did the <i>heavy lifting.</i></h2></div>
 <div class="clip-wrap">
 <div class="clip-col"><div class="metric-lbl">Short-form clips</div><div class="big">62.6K</div><div class="perf-meta" style="margin-bottom:8px">top short on YouTube</div>
 <div class="clip-row"><span>Ep. 99</span><b>79,700+</b></div>
 <div class="clip-row"><span>Ep. 100</span><b>29,800+</b></div>
 <div class="clip-row"><span>Ep. 101</span><b>52,800+</b></div>
-<div class="clip-row"><span>Ep. 102</span><b>68,000+</b></div>
-</div>
+<div class="clip-row"><span>Ep. 102</span><b>68,000+</b></div></div>
 <div class="clip-col"><div class="metric-lbl">Long-form clips</div><div class="big">36K+</div><div class="perf-meta" style="margin-bottom:8px">top long-form clip, Ep. 101</div>
 <div class="clip-row"><span>Ep. 99</span><b>776</b></div>
 <div class="clip-row"><span>Ep. 100</span><b>350</b></div>
 <div class="clip-row"><span>Ep. 101</span><b>36,000+</b></div>
-<div class="clip-row"><span>Ep. 102</span><b>pending</b></div>
-</div>
+<div class="clip-row"><span>Ep. 102</span><b>pending</b></div></div>
 </div>
 </div></section>
-<section><div class="ctaband">
-<h2>Want this for your show?</h2>
-<p>One system. Done for you. We book one call, then handle the rest.</p>
+<section><div class="wrap"><div class="quote">
+<blockquote>&ldquo;You guys do such a good job with thumbnails. You guys are legends!&rdquo;</blockquote>
+<div class="quote-meta">George Avakian &middot; The Inside Show</div>
+<div class="quote-metric">Thumbnail rebrand helped drive 40K to 242.9K views</div>
+</div></div></section><section><div class="ctaband">
+<h2>Want numbers like these for your show?</h2>
+<p>One call to see exactly what we would do for your channel. We handle the rest.</p>
 <a class="btn" href="https://calendly.com/mok-mangofinds/30min">Book a discovery call</a>
-</div></section>
-<footer class="ftr"><div class="wrap">
+</div></section><a class="rel" href="/casestudy/zuby/"><div class="inner"><div><div class="meta">Next case study</div><div class="ttl">Real Talk with Zuby: 500 views to 100K+ an episode</div></div><span class="arw">&rarr;</span></div></a><footer class="ftr"><div class="wrap">
 <span style="font-family:'Manrope',sans-serif;font-size:14px;color:#8a7f78">&copy; 2026 MangoFinds</span>
 <a href="/#results">Back to case studies</a>
 </div></footer>
