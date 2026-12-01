@@ -321,7 +321,7 @@ setActive(0);update();
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var half=0; function measure(){ half=track.scrollWidth/2; } measure();
   window.addEventListener('resize', measure);
-  var auto=!reduce, SPEED=4.2;
+  var auto=!reduce, SPEED=3.0;
   function wrap(){ if(half<=0) return; if(mq.scrollLeft>=half) mq.scrollLeft-=half; else if(mq.scrollLeft<0) mq.scrollLeft+=half; }
   function loop(){ if(auto){ mq.scrollLeft+=SPEED; wrap(); } requestAnimationFrame(loop); }
   requestAnimationFrame(loop);
