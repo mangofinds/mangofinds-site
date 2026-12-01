@@ -7,7 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html{scroll-behavior:smooth}
-body{margin:0;font-family:'Fraunces',Georgia,serif;background:#FAF8F5;color:#1D1612}h1,h2,h3,h4,h5{letter-spacing:-.028em}body{letter-spacing:-.006em}
+html{background:#FAF8F5}body{margin:0;font-family:'Fraunces',Georgia,serif;background:transparent;color:#1D1612}#bgshader{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}h1,h2,h3,h4,h5{letter-spacing:-.028em}body{letter-spacing:-.006em}
 a{color:#6B2623}a:hover{color:#8B3A2F}
 .btn{display:inline-block;border-radius:999px;text-decoration:none;line-height:1.1;transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(29,22,18,.5)}
@@ -115,7 +115,8 @@ a{color:#6B2623}a:hover{color:#8B3A2F}
 </style>
 </head>
 <body>
-<div style="min-height: 1080px; background: #FAF8F5; display: flex; flex-direction: column">
+<canvas id="bgshader" aria-hidden="true"></canvas>
+<div style="min-height: 1080px; background: transparent; display: flex; flex-direction: column">
 
 <header style="position: sticky; top: 0; z-index: 20; background: rgba(250,248,245,0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(29,22,18,0.08)">
 <div class="hdrow" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 16px clamp(20px,5vw,72px)">
@@ -294,5 +295,28 @@ setActive(0);update();
 })();
 </script>
 
+<script type="module">
+(async () => {
+  const canvas = document.getElementById('bgshader');
+  if (!canvas) return;
+  try {
+    const { createShader } = await import('https://cdn.jsdelivr.net/npm/shaders@3.0.445/dist/js/bundle.js');
+    const shader = await createShader(canvas, {
+      components: [
+        { type:'Swirl', props:{ colorSpace:'oklab', detail:0.6,
+          stops:[{color:'#F4E8D7',position:0},{color:'#E3CDB9',position:1}] } },
+        { type:'FractalNoise', props:{ angle:-32, blendMode:'multiply', contrast:0.5,
+          detail:2.2, octaves:1, opacity:0.16, seed:53, speed:0.5,
+          stops:[{color:'#cbae95',position:0},{color:'#ffffff',position:1}] } },
+        { type:'CursorRipples', props:{ chromaticSplit:0, decay:3.3, intensity:14, radius:1 } },
+        { type:'Watercolor', props:{ bleed:2.6, paper:0.06 } }
+      ]
+    });
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => { rm.matches ? shader.pause() : shader.resume(); };
+    rm.addEventListener('change', sync); sync();
+  } catch (e) { /* CDN blocked: fall back to html cream background */ }
+})();
+</script>
 </body>
 </html>
