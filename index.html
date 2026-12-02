@@ -218,7 +218,7 @@ html,body{background:#09080c}#bgfx{position:fixed;inset:0;z-index:0;pointer-even
 <div class="pin">
 <div class="phead"><span class="cap eyebrow">Process</span><p class="sub">Your episode becomes <span style="background:#8B3A2F;color:#FAF8F5;padding:.02em .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone">15 to 20 pieces</span> of content, so you stay omnipresent and top of mind for the right people in your industry.</p></div>
 <div class="stage">
-<div class="vrail"><div class="vfill"></div></div>
+
 <div class="scol">
 <div class="pcard on"><h3 class="lname">YouTube</h3><p class="ldesc">The home base where the episode lives and ranks.</p><div class="lpills"><span class="lpill">Thumbnail</span><span class="lpill">Title</span><span class="lpill">Trailer</span><span class="lpill">Show notes</span></div></div>
 <div class="pcard"><h3 class="lname">X</h3><p class="ldesc">Where the conversation and the clips travel fastest.</p><div class="lpills"><span class="lpill">Episode thread</span><span class="lpill">Native clips</span><span class="lpill">Quote cards</span></div></div>
@@ -274,7 +274,7 @@ html,body{background:#09080c}#bgfx{position:fixed;inset:0;z-index:0;pointer-even
 var wrap=document.querySelector(".pinwrap");
 var fill=document.querySelector(".vfill");
 var cards=[].slice.call(document.querySelectorAll(".pcard"));
-if(!wrap||!fill||!cards.length)return;
+if(!wrap||!cards.length)return;
 var N=cards.length,ticking=false,cur=-1;
 function setActive(i){ if(i===cur)return; cur=i; cards.forEach(function(c,j){c.classList.toggle("on",j===i);}); }
 function update(){
@@ -284,7 +284,7 @@ function update(){
  var total=r.height-vh;
  var p=total>0?(-r.top)/total:0;
  if(p<0)p=0; if(p>1)p=1;
- fill.style.height=(p*100).toFixed(2)+"%";
+ if(fill)fill.style.height=(p*100).toFixed(2)+"%";
  var i=Math.floor(p*N); if(i>N-1)i=N-1; if(i<0)i=0;
  setActive(i);
 }
