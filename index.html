@@ -112,9 +112,9 @@ html,body{background:#09080c}#bgfx{position:fixed;inset:0;z-index:0;pointer-even
 }
 @media (prefers-reduced-motion:reduce){#mnav,#mnav .sheet{transition:none}}
 @media(min-width:641px){.hdrow{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px 24px}.hdrow>a[href="#top"]{justify-self:start}.hdrow>a.hdr-cta{justify-self:end}}
-</style>
+@media (hover:hover) and (pointer:fine){html,body,a,button,summary,details,input,label,.btn,.case,.scard,.face,.facesmq,[role=button]{cursor:none}#curGlow,#curDot{position:fixed;top:0;left:0;pointer-events:none;opacity:0;transition:opacity .35s}#curGlow{width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;z-index:2147483646;mix-blend-mode:screen;will-change:transform;background:radial-gradient(circle,rgba(221,106,71,.30) 0%,rgba(139,58,47,.15) 36%,rgba(221,106,71,0) 70%)}#curDot{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;z-index:2147483647;background:#FAF8F5;border:2px solid #8B3A2F;box-shadow:0 2px 10px rgba(0,0,0,.35);will-change:transform;transition:width .2s,height .2s,margin .2s,background .2s,border-color .2s,opacity .35s}#curDot.hv{width:42px;height:42px;margin:-21px 0 0 -21px;background:rgba(250,248,245,.1);border-color:#DD6A47}#curDot.click{background:#DD6A47;border-color:#FAF8F5}}</style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></head>
-<body>
+<body><div id="curGlow" aria-hidden="true"></div><div id="curDot" aria-hidden="true"></div>
 <div id="bgfx" aria-hidden="true"><canvas id="warp"></canvas></div><div style="min-height: 1080px; background: transparent; display: flex; flex-direction: column; position: relative; z-index: 1">
 
 <header id="sh" style="position: sticky; top: 0; z-index: 20; background: transparent">
@@ -413,5 +413,6 @@ setActive(0);update();
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) start(); });
 })();
 </script>
+<script>(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;var dot=document.getElementById('curDot'),glow=document.getElementById('curGlow');if(!dot||!glow)return;var tx=innerWidth/2,ty=innerHeight/2,dx=tx,dy=ty,gx=tx,gy=ty,on=false;var sel='a,button,summary,details,.btn,.case,.scard,.face,label,input,[role=button]';addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;dot.style.opacity=1;glow.style.opacity=1;}},{passive:true});document.addEventListener('mouseleave',function(){dot.style.opacity=0;glow.style.opacity=0;on=false;});addEventListener('mouseover',function(e){if(e.target.closest&&e.target.closest(sel))dot.classList.add('hv');});addEventListener('mouseout',function(e){if(e.target.closest&&e.target.closest(sel)){var r=e.relatedTarget;if(!(r&&r.closest&&r.closest(sel)))dot.classList.remove('hv');}});addEventListener('mousedown',function(){dot.classList.add('click');});addEventListener('mouseup',function(){dot.classList.remove('click');});function loop(){dx+=(tx-dx)*.35;dy+=(ty-dy)*.35;gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;dot.style.transform='translate('+dx+'px,'+dy+'px)';glow.style.transform='translate('+gx+'px,'+gy+'px)';requestAnimationFrame(loop);}requestAnimationFrame(loop);})();</script>
 </body>
 </html>
