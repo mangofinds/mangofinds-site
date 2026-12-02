@@ -94,7 +94,7 @@ a{color:#6B2623}a:hover{color:#8B3A2F}
 .sname{font-weight:700;font-size:16px;color:#1D1612;line-height:1}
 .stime{font-size:12px;color:#9A8F88;font-weight:400;margin-left:8px}
 .smsg{margin:8px 0 0;font-size:15px;line-height:1.42;color:#1D1612}
-.firstscreen{min-height:calc(100svh - 80px);display:flex;flex-direction:column}
+.firstscreen{min-height:calc(100svh - 80px);display:flex;flex-direction:column;position:relative;overflow:hidden;background:#07070d}#warp{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;filter:hue-rotate(-180deg) saturate(.45) brightness(1.37)}.firstscreen>main{position:relative;z-index:1}@media (prefers-reduced-motion:reduce){#warp{opacity:.85}}
 .cap,.eyebrow,.navpill,.navpill a,.btn,.lpill,.cue,.stime,.sname,.worklbl,.reellbl,footer a{font-family:'Inter',system-ui,-apple-system,sans-serif}
 .hmbtn{display:none;flex:0 0 auto;background:none;border:0;padding:8px;margin:-8px;cursor:pointer;color:#6B2623}.hmbtn svg{display:block}
 #mnav{display:none}
@@ -146,9 +146,9 @@ a{color:#6B2623}a:hover{color:#8B3A2F}
 </div>
 <script>document.querySelectorAll('#mnav .sheet a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('mnav').classList.remove('open')})});</script>
 
-<div class="firstscreen"><main id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px clamp(20px,5vw,72px) 64px; text-align: center">
-<h1 class="rise" style="margin: 0; font-weight: 400; font-size: clamp(46px,6.8vw,112px); line-height: 0.96; letter-spacing: -0.035em; max-width: 13ch; animation-delay: .06s">The <span style="color: #6B2623">GTM team</span> for your podcast.</h1>
-<p class="rise" style="margin: 0; font-size: clamp(19px,1.8vw,25px); line-height: 1.45; max-width: 28em; color: #4F443E; animation-delay: .16s">We grow and run your podcast on YouTube, X, and LinkedIn, and get it in front of the right people.</p>
+<div class="firstscreen"><canvas id="warp" aria-hidden="true"></canvas><main id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px clamp(20px,5vw,72px) 64px; text-align: center">
+<h1 class="rise" style="margin: 0; font-weight: 400; font-size: clamp(46px,6.8vw,112px); line-height: 0.96; letter-spacing: -0.035em; max-width: 13ch; animation-delay: .06s; color: #FAF8F5">The <span style="color: #E8B9A6">GTM team</span> for your podcast.</h1>
+<p class="rise" style="margin: 0; font-size: clamp(19px,1.8vw,25px); line-height: 1.45; max-width: 28em; color: #D8CDC3; animation-delay: .16s">We grow and run your podcast on YouTube, X, and LinkedIn, and get it in front of the right people.</p>
 <div class="rise" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; animation-delay: .28s">
 <a class="btn" href="https://calendly.com/mok-mangofinds/30min" style="padding: 16px 30px; background: #6B2623; color: #FAF8F5; font-size: 19px">Book a call</a>
 </div>
@@ -337,6 +337,26 @@ setActive(0);update();
   mq.addEventListener('pointerup', end); mq.addEventListener('pointercancel', end);
   // suppress link click after a drag
   mq.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); } }, true);
+})();
+</script>
+<script type="module">
+(async () => {
+  const canvas = document.getElementById('warp');
+  if (!canvas) return;
+  try {
+    const { createWarpFieldRenderer, WARP_FIELD_DEFAULTS } = await import('https://cdn.jsdelivr.net/npm/@designcodeio/threeui@1.2.0/lib-dist/shaders/warp-field/warpFieldRenderer.js/+esm');
+    const props = { ...WARP_FIELD_DEFAULTS, variant:'hyperspace', speed:1.0, streakOpacity:0.17, tileOpacity:0.35, fov:87, hue:-180, saturation:0.45, brightness:1.37 };
+    const r = createWarpFieldRenderer(canvas, () => props);
+    const host = canvas.parentElement;
+    const resize = () => { const b = host.getBoundingClientRect(); r.resize(b.width, b.height); r.render(); };
+    let raf = 0, visible = true;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loop = () => { r.render(); raf = (visible && !document.hidden && !reduce) ? requestAnimationFrame(loop) : 0; };
+    new ResizeObserver(resize).observe(host);
+    new IntersectionObserver(([e]) => { visible = e?.isIntersecting ?? true; if (visible && !raf && !reduce) raf = requestAnimationFrame(loop); else if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; } }).observe(host);
+    resize();
+    if (!reduce) raf = requestAnimationFrame(loop);
+  } catch (e) {}
 })();
 </script>
 </body>
