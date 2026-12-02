@@ -208,7 +208,7 @@ if(!rm){var blobs=[].slice.call(document.querySelectorAll('.blob'));var t=false;
     canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
     canvas.style.width=W+'px'; canvas.style.height=H+'px';
     cx=canvas.width/2; cy=canvas.height/2; diag=Math.hypot(canvas.width,canvas.height);
-    N=Math.round(Math.min(170,Math.max(70,(canvas.width*canvas.height)/(26000*DPR))));
+    N=Math.round(Math.min(300,Math.max(130,(canvas.width*canvas.height)/(15000*DPR))));
     streaks=[]; for(var i=0;i<N;i++){var s={}; reset(s,true); streaks.push(s);}
   }
   function frame(){
