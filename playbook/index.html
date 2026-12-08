@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PodFlow GTM Playbook 2027 — MangoFinds</title><meta name="description" content="The PodFlow GTM Playbook. One episode in, eight ways it gets seen, clicked and watched."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#EFE8DB;--ink:#161310;--muted:#5c534c;--muted2:#7a6f66;
+--terra:#6B2623;--terraH:#8B3A2F;--acc:#DD6A47;--light:#FAF8F5;
+--card:#E7DECE;--card2:#EADFCD;--line:rgba(0,0,0,.14);--line2:rgba(0,0,0,.09);
+--serif:'Times New Roman',Times,serif;--sans:'Inter',system-ui,-apple-system,sans-serif;--mono:'DM Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#ded3c0}
+body{background:#ded3c0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5;letter-spacing:-.011em;padding:clamp(14px,3vw,40px) 0}
+.deck{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(14px,2.4vw,30px);padding:0 clamp(10px,2vw,20px)}
+.slide{position:relative;width:100%;aspect-ratio:16/10;background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.5) inset;padding:clamp(20px,3.4vw,42px) clamp(22px,3.8vw,52px);container-type:inline-size}
+.eyebrow{font-family:var(--mono);font-size:clamp(9px,.95cqw,12px);letter-spacing:.22em;text-transform:uppercase;color:var(--terraH);font-weight:500}
+.h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5.3cqw,66px);line-height:1.02;letter-spacing:-.01em;margin:.12em 0 .14em}
+.sub{font-size:clamp(12px,1.55cqw,19px);color:var(--muted);max-width:30em}
+.foot{position:absolute;right:clamp(20px,3.6vw,48px);bottom:clamp(14px,2.4vw,30px);font-family:var(--mono);font-size:clamp(8px,.85cqw,11px);letter-spacing:.14em;color:var(--muted2);text-transform:uppercase}
+/* moves list top-right */
+.moves{position:absolute;top:clamp(20px,3.4vw,42px);right:clamp(22px,3.8vw,52px);width:min(40cqw,420px)}
+.moves .lbl{font-family:var(--mono);font-size:clamp(8px,.85cqw,11px);letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:.9em}
+.moves ol{list-style:none;display:flex;flex-direction:column;gap:clamp(7px,1cqw,13px)}
+.moves li{display:flex;gap:.8em;font-size:clamp(11px,1.35cqw,17px);color:var(--ink);align-items:baseline}
+.moves li b{font-family:var(--mono);font-weight:500;color:var(--acc);font-size:.82em;flex:0 0 auto}
+.head{max-width:62%}
+/* generic flow + cards */
+.box{background:var(--card);border:1px solid var(--line2);border-radius:14px}
+.boxl{background:transparent;border:1.5px solid var(--terra);border-radius:14px}
+.tag-ec{display:inline-block;font-family:var(--mono);font-size:clamp(9px,1cqw,12px);background:#161310;color:#EADFCD;padding:.45em .7em;border-radius:7px;letter-spacing:.02em}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--terra);color:var(--light);font-size:clamp(11px,1.2cqw,15px);font-weight:600;flex:0 0 auto}
+.num-mono{font-family:var(--mono);color:var(--acc);font-size:.8em}
+/* proof card */
+.proof{background:var(--card2);border:1px solid var(--line2);border-radius:16px;padding:clamp(12px,1.5cqw,20px);display:flex;flex-direction:column;gap:.75em}
+.proof .ss{position:relative;border-radius:10px;background:repeating-linear-gradient(135deg,#d8ccb6,#d8ccb6 10px,#d3c6ae 10px,#d3c6ae 20px);border:1px dashed rgba(107,38,35,.4);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.proof .ss.vert{aspect-ratio:9/13}
+.proof .ss span{font-family:var(--mono);font-size:clamp(8px,.9cqw,11px);letter-spacing:.14em;color:var(--terra);text-transform:uppercase;text-align:center;padding:0 1em;line-height:1.5}
+.proof .cap{font-size:clamp(11px,1.3cqw,16px);font-weight:600;color:var(--ink);line-height:1.3}
+.proof .who{font-family:var(--mono);font-size:clamp(8px,.85cqw,11px);letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:clamp(18px,3cqw,46px);margin-top:clamp(14px,2.2cqw,30px);align-items:start}
+/* checklist */
+.chk{display:flex;flex-direction:column;gap:.8em}
+.chk li{display:flex;gap:.7em;align-items:center;font-size:clamp(11px,1.3cqw,16px);font-weight:500}
+.chk .ck{width:1.5em;height:1.5em;border-radius:50%;background:var(--card);border:1px solid var(--terra);color:var(--terra);display:flex;align-items:center;justify-content:center;font-size:.8em;flex:0 0 auto}
+/* flow arrows */
+.flowrow{display:flex;align-items:center;gap:clamp(8px,1.2cqw,16px);flex-wrap:wrap}
+.fbox{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:clamp(10px,1.3cqw,16px) clamp(12px,1.5cqw,18px);min-width:0}
+.fbox .k{font-family:var(--mono);font-size:clamp(8px,.85cqw,11px);letter-spacing:.14em;text-transform:uppercase;color:var(--terraH);margin-bottom:.35em}
+.fbox .v{font-size:clamp(12px,1.4cqw,17px);font-weight:600}
+.arr{color:var(--acc);font-size:clamp(14px,1.6cqw,20px);flex:0 0 auto}
+.list-num{display:flex;flex-direction:column;gap:clamp(10px,1.4cqw,18px)}
+.list-num li{display:flex;gap:.9em;align-items:center;font-size:clamp(12px,1.4cqw,17px);font-weight:500}
+@media print{body{background:#fff;padding:0}.deck{max-width:none;gap:0;padding:0}.slide{border-radius:0;box-shadow:none;break-after:page;aspect-ratio:auto;height:100vh}@page{size:landscape}}
+</style></head>
+<body><div class="deck">
+
+<!-- ============ 00 COVER ============ -->
+<section class="slide" style="display:flex;flex-direction:column">
+  <div class="eyebrow">The Playbook</div>
+  <h1 class="h1" style="max-width:14em">PodFlow GTM Playbook <span style="color:var(--terra)">2027</span></h1>
+  <div class="sub" style="max-width:40em">One episode in. Eight ways it gets seen, clicked and watched.</div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.4cqw,18px);margin-top:clamp(6px,1cqw,10px)">
+    <div style="width:min(54cqw,640px);background:var(--terra);border-radius:16px;padding:clamp(10px,1.4cqw,16px) clamp(10px,1.4cqw,16px) clamp(14px,2cqw,22px);box-shadow:0 30px 60px -36px rgba(107,38,35,.7)">
+      <div style="border:1.5px dashed rgba(250,248,245,.5);border-radius:10px;aspect-ratio:16/7.2;display:flex;align-items:center;justify-content:center">
+        <span style="font-family:var(--mono);font-size:clamp(8px,.9cqw,12px);letter-spacing:.2em;color:rgba(250,248,245,.75)">SS: CHANNEL PAGE</span>
+      </div>
+      <div style="text-align:center;margin-top:clamp(8px,1.2cqw,14px);font-family:var(--serif);font-weight:700;color:var(--light);font-size:clamp(16px,2.2cqw,28px)">[Show Name]</div>
+    </div>
+    <div style="width:min(54cqw,640px);height:clamp(14px,2cqw,26px);position:relative">
+      <div style="position:absolute;left:50%;top:0;width:2px;height:50%;background:var(--acc);transform:translateX(-50%)"></div>
+      <div style="position:absolute;left:6.25%;right:6.25%;top:50%;height:2px;background:var(--acc)"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,.8cqw,10px);width:100%">
+      <!-- lever cards -->
+      <div class="box" style="padding:clamp(7px,.95cqw,13px);position:relative"><div class="num-mono" style="position:absolute;top:.6em;right:.6em">01</div><div style="color:var(--terraH);font-size:clamp(13px,1.6cqw,20px)">▣</div><div style="font-weight:700;font-size:clamp(9px,1.02cqw,13px);margin-top:.5em;line-height:1.12">High-CTR Thumbnails</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted);margin-top:.35em">Earns the click</div></div>
+      <div class="box" style="padding:clamp(7px,.95cqw,13px);position:relative"><div class="num-mono" style="position:absolute;top:.6em;right:.6em">02</div><div style="color:var(--terraH);font-size:clamp(13px,1.6cqw,20px)">≣</div><div style="font-weight:700;font-size:clamp(9px,1.02cqw,13px);margin-top:.5em;line-height:1.12">Title Angles</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted);margin-top:.35em">The right hook for this guest</div></div>
+      <div class="box" style="padding:clamp(7px,.95cqw,13px);position:relative"><div class="num-mono" style="position:absolute;top:.6em;right:.6em">03</div><div style="color:var(--terraH);font-size:clamp(13px,1.6cqw,20px)">►</div><div style="font-weight:700;font-size:clamp(9px,1.02cqw,13px);margin-top:.5em;line-height:1.12">AVD Trailer</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted);margin-top:.35em">Turns clicks into watch time</div></div>
+      <div class="box" style="padding:clamp(7px,.95cqw,13px);position:relative"><div class="num-mono" style="position:absolute;top:.6em;right:.6em">04</div><div style="color:var(--terraH);font-size:clamp(13px,1.6cqw,20px);font-weight:700">✕</div><div style="font-weight:700;font-size:clamp(9px,1.02cqw,13px);margin-top:.5em;line-height:1.12">X Distribution</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted);margin-top:.35em">The episode, native on X</div></div>
+      <div class="box" style="padding:clamp(7px,.95cqw,13px);position:relative"><div class="num-mono" style="position:absolute;top:.6em;right:.6em">05</div><div style="color:var(--terraH);font-size:clamp(13px,1.6cqw,20px)">▤</div><div style="font-weight:700;font-size:clamp(9px,1.02cqw,13px);margin-top:.5em;line-height:1.12">LinkedIn Distribution</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted);margin-top:.35em">Posted from the host</div></div>
+      <div class="box" style="padding:clamp(7px,.95cqw,13px);position:relative"><div class="num-mono" style="position:absolute;top:.6em;right:.6em">06</div><div style="color:var(--terraH);font-size:clamp(13px,1.6cqw,20px)">▮</div><div style="font-weight:700;font-size:clamp(9px,1.02cqw,13px);margin-top:.5em;line-height:1.12">Short-Form</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted);margin-top:.35em">Shorts, Reels and TikTok</div></div>
+      <div class="box" style="padding:clamp(7px,.95cqw,13px);position:relative"><div class="num-mono" style="position:absolute;top:.6em;right:.6em">07</div><div style="color:var(--terraH);font-size:clamp(13px,1.6cqw,20px)">▦</div><div style="font-weight:700;font-size:clamp(9px,1.02cqw,13px);margin-top:.5em;line-height:1.12">Theme Pages</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted);margin-top:.35em">Niche pages share your clips</div></div>
+      <div class="box" style="padding:clamp(7px,.95cqw,13px);position:relative"><div class="num-mono" style="position:absolute;top:.6em;right:.6em">08</div><div style="color:var(--terraH);font-size:clamp(13px,1.6cqw,20px)">⚇</div><div style="font-weight:700;font-size:clamp(9px,1.02cqw,13px);margin-top:.5em;line-height:1.12">Guest Amplification</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted);margin-top:.35em">The guest brings their audience</div></div>
+    </div>
+  </div>
+  <div class="foot">MangoFinds · 00 / 08</div>
+</section>
+
+<!-- ============ 01 THUMBNAILS ============ -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Lever 01 · CTR</div><h1 class="h1">High-CTR Thumbnails</h1><div class="sub">The thumbnail decides whether the episode gets a chance.</div></div>
+  <div class="moves"><div class="lbl">The moves</div><ol><li><b>01</b><span>Three options for every episode</span></li><li><b>02</b><span>Credential first when the name isn't famous</span></li><li><b>03</b><span>Never reuse the cover art</span></li></ol></div>
+  <div class="cols">
+    <div>
+      <div class="box" style="padding:clamp(14px,2cqw,26px);aspect-ratio:16/8.4;position:relative;display:flex;flex-direction:column;justify-content:center;background:var(--card2)">
+        <div style="position:absolute;top:.8em;left:.8em" class="badge" >2</div>
+        <div style="position:absolute;top:.8em;right:.8em" class="badge">1</div>
+        <div style="position:absolute;bottom:.8em;right:.8em" class="badge">4</div>
+        <div style="font-family:var(--serif);font-weight:700;font-size:clamp(20px,3.3cqw,40px);line-height:1.02">THE ONE<br><span style="color:var(--terraH)">BIG IDEA</span></div>
+        <div style="margin-top:.9em;display:flex;align-items:center;gap:.6em"><span class="tag-ec">EX-[ROLE], [COMPANY]</span><span class="badge">3</span></div>
+      </div>
+      <div style="margin-top:clamp(16px,2.4cqw,30px)">
+        <div class="eyebrow" style="color:var(--muted2)">Test 3, keep 1</div>
+        <div class="flowrow" style="margin-top:.9em;align-items:stretch">
+          <div class="box" style="flex:1;padding:0;overflow:hidden;min-width:60px"><div style="aspect-ratio:16/9;background:var(--card2);position:relative"><span class="badge" style="position:absolute;top:5px;left:5px;width:1.5em;height:1.5em;font-size:10px">A</span></div><div style="font-size:clamp(9px,1.05cqw,13px);color:var(--muted);padding:.5em">Face + claim</div></div>
+          <div class="box" style="flex:1;padding:0;overflow:hidden;min-width:60px"><div style="aspect-ratio:16/9;background:var(--card2);position:relative"><span class="badge" style="position:absolute;top:5px;left:5px;width:1.5em;height:1.5em;font-size:10px">B</span></div><div style="font-size:clamp(9px,1.05cqw,13px);color:var(--muted);padding:.5em">Mirrored</div></div>
+          <div class="box" style="flex:1;padding:0;overflow:hidden;min-width:60px;border-color:var(--terra)"><div style="aspect-ratio:16/9;background:var(--card2);position:relative"><span class="badge" style="position:absolute;top:5px;left:5px;width:1.5em;height:1.5em;font-size:10px">C</span></div><div style="font-size:clamp(9px,1.05cqw,13px);color:var(--muted);padding:.5em">Host + guest</div></div>
+          <span class="arr">→</span>
+          <div class="box" style="flex:1.3;padding:clamp(9px,1.2cqw,15px);background:var(--card2);min-width:110px"><div class="eyebrow">Winner</div><div style="font-weight:600;font-size:clamp(11px,1.3cqw,16px);margin-top:.3em">Most watch time per impression</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:clamp(14px,2cqw,26px)">
+      <ol class="list-num">
+        <li><span class="badge">1</span><span>Guest face, real emotion</span></li>
+        <li><span class="badge">2</span><span>3 to 5 words, one idea</span></li>
+        <li><span class="badge">3</span><span>Credential, not just the name</span></li>
+        <li><span class="badge">4</span><span>Readable at phone size</span></li>
+      </ol>
+      <div class="proof"><div class="ss"><span>SS: YouTube — Avichal Garg<br>"$3 Billion Fund"</span></div><div class="cap">Avichal Garg episode: 6K views against a usual 500 to 1K, off a high-CTR thumbnail.</div><div class="who">The Luba Show, our client</div></div>
+    </div>
+  </div>
+  <div class="foot">MangoFinds · 01 / 08</div>
+</section>
+
+<!-- ============ 02 TITLE ANGLES ============ -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Lever 02 · CTR</div><h1 class="h1">Title Angles</h1><div class="sub">Same episode, different angle, different result.</div></div>
+  <div class="moves"><div class="lbl">The moves</div><ol><li><b>01</b><span>Write 3 angles, then test them</span></li><li><b>02</b><span>Big names: numbers. Rising names: story.</span></li><li><b>03</b><span>Outside-in, short enough for a phone</span></li></ol></div>
+  <div class="cols">
+    <div>
+      <div style="display:flex;align-items:center;gap:clamp(10px,1.4cqw,18px)">
+        <div class="box" style="padding:clamp(10px,1.3cqw,16px);background:var(--card2);flex:0 0 auto"><div class="eyebrow" style="color:var(--muted2)">Input</div><div style="font-weight:600;font-size:clamp(12px,1.4cqw,17px)">One episode</div></div>
+        <span class="arr">→</span>
+        <div style="flex:1;display:flex;flex-direction:column;gap:clamp(8px,1.1cqw,13px)">
+          <div class="boxl" style="padding:clamp(9px,1.2cqw,15px);border-color:var(--line);border-width:1px;display:flex;gap:1em;align-items:center;background:var(--card)"><div style="flex:0 0 7em"><div class="eyebrow">Numbers</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted2)">Big-name guests</div></div><div style="font-family:var(--serif);font-weight:700;font-size:clamp(12px,1.5cqw,19px)">How [Guest] Built a $[X]B Company in [Y] Years</div></div>
+          <div class="box" style="padding:clamp(9px,1.2cqw,15px);display:flex;gap:1em;align-items:center"><div style="flex:0 0 7em"><div class="eyebrow">Story</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted2)">Rising guests</div></div><div style="font-family:var(--serif);font-weight:700;font-size:clamp(12px,1.5cqw,19px)">The [Credential] Who [Did the Unexpected Thing]</div></div>
+          <div class="box" style="padding:clamp(9px,1.2cqw,15px);display:flex;gap:1em;align-items:center"><div style="flex:0 0 7em"><div class="eyebrow">Credential</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted2)">Unknown name, strong résumé</div></div><div style="font-family:var(--serif);font-weight:700;font-size:clamp(12px,1.5cqw,19px)">Ex-[Role] at [Company]: [The Bold Claim]</div></div>
+          <div class="box" style="padding:clamp(9px,1.2cqw,15px);display:flex;gap:1em;align-items:center"><div style="flex:0 0 7em"><div class="eyebrow">Contrarian</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted2)">Hot-take episodes</div></div><div style="font-family:var(--serif);font-weight:700;font-size:clamp(12px,1.5cqw,19px)">Why [Common Belief] Is Wrong</div></div>
+        </div>
+      </div>
+      <div style="margin-top:clamp(14px,2cqw,26px)">
+        <div class="eyebrow" style="color:var(--muted2)">Pair it with the thumbnail: the 3 C's</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.1cqw,14px);margin-top:.9em">
+          <div class="box" style="padding:clamp(9px,1.2cqw,15px);background:var(--card2)"><div class="eyebrow">Complete</div><div style="font-weight:600;font-size:clamp(10px,1.15cqw,14px);margin-top:.4em">Together they tell one full idea</div></div>
+          <div class="box" style="padding:clamp(9px,1.2cqw,15px);background:var(--card2)"><div class="eyebrow">Complement</div><div style="font-weight:600;font-size:clamp(10px,1.15cqw,14px);margin-top:.4em">The thumbnail never repeats the title</div></div>
+          <div class="box" style="padding:clamp(9px,1.2cqw,15px);background:var(--card2)"><div class="eyebrow">Contrast</div><div style="font-weight:600;font-size:clamp(10px,1.15cqw,14px);margin-top:.4em">Stands out from look-alike podcasts</div></div>
+        </div>
+      </div>
+    </div>
+    <div><div class="proof"><div class="ss"><span>SS: YouTube — Jared Isaacman<br>"Can We Colonize Mars?"</span></div><div class="cap">Episode with Jared Isaacman, now NASA Administrator: 70K views off the packaging alone.</div><div class="who">Real Talk with Zuby, our client</div></div></div>
+  </div>
+  <div class="foot">MangoFinds · 02 / 08</div>
+</section>
+
+<!-- ============ 03 AVD TRAILER ============ -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Lever 03 · AVD</div><h1 class="h1">AVD Trailer</h1><div class="sub">The first 90 seconds decide whether a click becomes watch time.</div></div>
+  <div class="moves"><div class="lbl">The moves</div><ol><li><b>01</b><span>Boldest line in the first 7 seconds</span></li><li><b>02</b><span>New reason to stay by second 30</span></li><li><b>03</b><span>Straight into the episode, no intro</span></li></ol></div>
+  <div class="cols">
+    <div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:clamp(8px,.9cqw,11px);color:var(--muted2);letter-spacing:.1em"><span>0s</span><span>7s</span><span>15s</span><span>30s</span><span>60s</span><span>90s</span></div>
+      <div style="display:flex;gap:4px;margin-top:.5em">
+        <div style="flex:7;height:clamp(40px,6cqw,74px);background:var(--terra);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--light);font-weight:600;font-size:clamp(11px,1.4cqw,17px)">1</div>
+        <div style="flex:8;height:clamp(40px,6cqw,74px);background:var(--card);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--terra);font-weight:600;font-size:clamp(11px,1.4cqw,17px)">2</div>
+        <div style="flex:15;height:clamp(40px,6cqw,74px);background:var(--card2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--terra);font-weight:600;font-size:clamp(11px,1.4cqw,17px)">3</div>
+        <div style="flex:30;height:clamp(40px,6cqw,74px);background:var(--card);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--terra);font-weight:600;font-size:clamp(11px,1.4cqw,17px)">4</div>
+        <div style="flex:30;height:clamp(40px,6cqw,74px);background:var(--card2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--terra);font-weight:600;font-size:clamp(11px,1.4cqw,17px)">5</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,.9cqw,12px);margin-top:clamp(12px,1.8cqw,22px)">
+        <div><div class="eyebrow" style="color:var(--muted2)">0 to 7s</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px);margin:.35em 0 .2em">Strongest claim</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">The line that stops the scroll.</div></div>
+        <div><div class="eyebrow" style="color:var(--muted2)">7 to 15s</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px);margin:.35em 0 .2em">Credentials voiceover</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">Who they are, in one breath.</div></div>
+        <div><div class="eyebrow" style="color:var(--muted2)">15 to 30s</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px);margin:.35em 0 .2em">The stakes</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">Why this matters now.</div></div>
+        <div><div class="eyebrow" style="color:var(--muted2)">30 to 60s</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px);margin:.35em 0 .2em">New hook, best clips</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">A fresh reason to stay.</div></div>
+        <div><div class="eyebrow" style="color:var(--muted2)">60 to 90s</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px);margin:.35em 0 .2em">The cliffhanger</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">Cut mid-answer.</div></div>
+      </div>
+    </div>
+    <div><div class="proof"><div class="ss"><span>SS: YouTube — Sol Phenduka<br>"Bouncing Back From Failures"</span></div><div class="cap">After adding proper trailers, one episode reached 100K organic views with no paid boost.</div><div class="who">The Inside Show, our client</div></div></div>
+  </div>
+  <div class="foot">MangoFinds · 03 / 08</div>
+</section>
+
+<!-- ============ 04 X DISTRIBUTION (with partner accounts) ============ -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Lever 04 · Reach</div><h1 class="h1">X Distribution</h1><div class="sub">Put the episode where founders and investors argue in public.</div></div>
+  <div class="moves"><div class="lbl">The moves</div><ol><li><b>01</b><span>Upload the full episode natively</span></li><li><b>02</b><span>Links in the reply, never the post</span></li><li><b>03</b><span>Tag the guest, reply in the first hour</span></li><li><b>04</b><span>Line up partner accounts to repost</span></li></ol></div>
+  <div class="cols" style="grid-template-columns:minmax(0,.78fr) minmax(0,.62fr) minmax(0,.7fr);gap:clamp(14px,2cqw,30px)">
+    <div class="box" style="padding:clamp(11px,1.5cqw,18px)">
+      <div style="display:flex;gap:.6em;align-items:center"><div style="width:2em;height:2em;border-radius:50%;background:var(--card2)"></div><div><div style="font-family:var(--serif);font-weight:700;font-size:clamp(11px,1.3cqw,16px)">[Host]</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted2)">@host</div></div></div>
+      <div style="font-size:clamp(10px,1.2cqw,15px);margin:.7em 0">The sharpest claim from the episode, with @guest.</div>
+      <div class="eyebrow" style="color:var(--muted2)">Hook, no link</div>
+      <div style="margin:.5em 0;aspect-ratio:16/9;background:var(--card2);border-radius:8px;position:relative;display:flex;align-items:flex-end"><div style="width:100%;background:#161310;color:#EADFCD;font-size:clamp(8px,.9cqw,11px);text-align:center;padding:.4em;border-radius:0 0 8px 8px">Captions burned in</div></div>
+      <div class="eyebrow" style="color:var(--muted2)">Native video</div>
+      <div style="border-top:1px solid var(--line2);margin-top:.7em;padding-top:.6em;font-size:clamp(9px,1.05cqw,13px)">Reply from @host<br><b>Full episode: [link]</b></div>
+      <div class="eyebrow" style="color:var(--acc);margin-top:.5em">Link goes in the reply</div>
+    </div>
+    <div>
+      <div class="eyebrow" style="color:var(--muted2)">Launch week</div>
+      <div style="margin-top:.7em;display:flex;flex-direction:column;gap:clamp(5px,.75cqw,10px);position:relative">
+        <div style="display:flex;gap:.7em;align-items:center"><span class="badge" style="width:1em;height:1em;background:var(--terra)"></span><div class="box" style="padding:.45em .8em;background:var(--card2);font-size:clamp(9px,1.05cqw,13px);font-weight:600;flex:1"><span style="font-family:var(--mono);color:var(--muted2);font-size:.82em">Day 0</span> &nbsp;Full episode, native</div></div>
+        <div style="display:flex;gap:.7em;align-items:center"><span style="width:1em;height:1em;border-radius:50%;border:2px solid var(--acc);flex:0 0 auto"></span><div class="box" style="padding:.45em .8em;font-size:clamp(9px,1.05cqw,13px);flex:1"><span style="font-family:var(--mono);color:var(--muted2);font-size:.82em">Day 1</span> &nbsp;Clip: the strongest claim</div></div>
+        <div style="display:flex;gap:.7em;align-items:center"><span style="width:1em;height:1em;border-radius:50%;border:2px solid var(--acc);flex:0 0 auto"></span><div class="box" style="padding:.45em .8em;font-size:clamp(9px,1.05cqw,13px);flex:1"><span style="font-family:var(--mono);color:var(--muted2);font-size:.82em">Day 2</span> &nbsp;Clip: the best story</div></div>
+        <div style="display:flex;gap:.7em;align-items:center"><span style="width:1em;height:1em;border-radius:50%;border:2px solid var(--acc);flex:0 0 auto"></span><div class="box" style="padding:.45em .8em;font-size:clamp(9px,1.05cqw,13px);flex:1"><span style="font-family:var(--mono);color:var(--muted2);font-size:.82em">Day 3</span> &nbsp;Text take from the host</div></div>
+        <div style="display:flex;gap:.7em;align-items:center"><span style="width:1em;height:1em;border-radius:50%;border:2px solid var(--acc);flex:0 0 auto"></span><div class="box" style="padding:.45em .8em;font-size:clamp(9px,1.05cqw,13px);flex:1"><span style="font-family:var(--mono);color:var(--muted2);font-size:.82em">Day 4</span> &nbsp;Clip: the contrarian moment</div></div>
+        <div style="display:flex;gap:.7em;align-items:center"><span style="width:1em;height:1em;border-radius:50%;border:2px solid var(--acc);flex:0 0 auto"></span><div class="box" style="padding:.45em .8em;font-size:clamp(9px,1.05cqw,13px);flex:1"><span style="font-family:var(--mono);color:var(--muted2);font-size:.82em">Day 5</span> &nbsp;Clip: the practical lesson</div></div>
+        <div style="display:flex;gap:.7em;align-items:center"><span style="width:1em;height:1em;border-radius:50%;border:2px solid var(--acc);flex:0 0 auto"></span><div class="box" style="padding:.45em .8em;font-size:clamp(9px,1.05cqw,13px);flex:1"><span style="font-family:var(--mono);color:var(--muted2);font-size:.82em">Day 6</span> &nbsp;Clip, quote-posted by the guest</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:clamp(10px,1.4cqw,16px)">
+      <div class="proof"><div class="ss"><span>SS: X — Anatoly Yakovenko<br>Solana co-founder</span></div><div class="cap">Anatoly Yakovenko (Solana co-founder) episode crossed 200K+ views on X.</div><div class="who">The Luba Show, our client</div></div>
+      <div class="box" style="padding:clamp(10px,1.3cqw,16px);background:var(--terra);color:var(--light)">
+        <div class="eyebrow" style="color:#F4D9C8">Amplify · partner accounts</div>
+        <div style="font-size:clamp(10px,1.2cqw,15px);font-weight:600;margin:.5em 0 .4em;line-height:1.3">Big accounts in the niche repost the clip and pull traction the host can't reach alone.</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.35em;font-size:clamp(9px,1.02cqw,13px);color:#F0E3DB">
+          <li>• Line up 3 to 5 partner accounts before launch</li>
+          <li>• Send the clip ready to post or quote</li>
+          <li>• Their repost in the first hour feeds the algorithm</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot">MangoFinds · 04 / 08</div>
+</section>
+
+<!-- ============ 05 LINKEDIN ============ -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Lever 05 · Reach</div><h1 class="h1">LinkedIn Distribution</h1><div class="sub">On LinkedIn, people follow people. Post from the host.</div></div>
+  <div class="moves"><div class="lbl">The moves</div><ol><li><b>01</b><span>Post from the host's profile</span></li><li><b>02</b><span>Photo posts first, then carousels</span></li><li><b>03</b><span>Link in the first comment</span></li></ol></div>
+  <div class="cols" style="grid-template-columns:minmax(0,.9fr) minmax(0,.8fr) minmax(0,.8fr)">
+    <div>
+      <div class="eyebrow" style="color:var(--muted2)">Same post, two accounts</div>
+      <div style="display:flex;align-items:center;gap:clamp(10px,1.4cqw,20px);margin-top:1em">
+        <div style="width:clamp(110px,15cqw,190px);height:clamp(110px,15cqw,190px);border-radius:50%;background:var(--terra);color:var(--light);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto"><div style="font-weight:700;font-size:clamp(22px,3.3cqw,42px);letter-spacing:-.02em">+561%</div><div style="font-size:clamp(10px,1.2cqw,15px)">Host profile</div></div>
+        <div style="width:clamp(58px,7.5cqw,96px);height:clamp(58px,7.5cqw,96px);border-radius:50%;background:var(--card);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(9px,1.05cqw,13px);color:var(--muted);flex:0 0 auto">Brand<br>page</div>
+      </div>
+      <div class="eyebrow" style="color:var(--muted2);margin-top:1.1em">LinkedIn study of 1.8M posts</div>
+    </div>
+    <div>
+      <div class="eyebrow" style="color:var(--muted2)">What to post, in order</div>
+      <div style="display:flex;flex-direction:column;gap:clamp(9px,1.2cqw,16px);margin-top:1em">
+        <div style="display:flex;gap:.8em;align-items:center"><div style="width:2.3em;height:2.3em;border-radius:9px;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--terraH);flex:0 0 auto">▦</div><div><div style="font-weight:700;font-size:clamp(11px,1.3cqw,16px)">Photo posts from the shoot</div><div style="font-size:clamp(9px,1cqw,13px);color:var(--muted)">Our best performer</div></div></div>
+        <div style="display:flex;gap:.8em;align-items:center"><div style="width:2.3em;height:2.3em;border-radius:9px;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--terraH);flex:0 0 auto">▤</div><div><div style="font-weight:700;font-size:clamp(11px,1.3cqw,16px)">Document carousels</div><div style="font-size:clamp(9px,1cqw,13px);color:var(--muted)">The episode's key ideas</div></div></div>
+        <div style="display:flex;gap:.8em;align-items:center"><div style="width:2.3em;height:2.3em;border-radius:9px;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--terraH);flex:0 0 auto">►</div><div><div style="font-weight:700;font-size:clamp(11px,1.3cqw,16px)">Native clips</div><div style="font-size:clamp(9px,1cqw,13px);color:var(--muted)">30 to 90 seconds, captions on</div></div></div>
+        <div style="display:flex;gap:.8em;align-items:center"><div style="width:2.3em;height:2.3em;border-radius:9px;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--terraH);flex:0 0 auto">≣</div><div><div style="font-weight:700;font-size:clamp(11px,1.3cqw,16px)">Text takes</div><div style="font-size:clamp(9px,1cqw,13px);color:var(--muted)">The host's opinion</div></div></div>
+      </div>
+    </div>
+    <div><div class="proof"><div class="ss"><span>SS: LinkedIn — Bryant Chou<br>"Quit $4B Company at 40"</span></div><div class="cap">Switching to photo posts took engagement from 8 to 100+ likes per post, a 1,150%+ increase.</div><div class="who">The Luba Show, our client</div></div></div>
+  </div>
+  <div class="foot">MangoFinds · 05 / 08</div>
+</section>
+
+<!-- ============ 06 SHORT-FORM ============ -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Lever 06 · Reach</div><h1 class="h1">Short-Form Distribution</h1><div class="sub">Where new viewers meet the show for the first time.</div></div>
+  <div class="moves"><div class="lbl">The moves</div><ol><li><b>01</b><span>7 to 10 clips from every episode</span></li><li><b>02</b><span>Vertical, under 60 seconds, captions on</span></li><li><b>03</b><span>Native on Shorts, Reels and TikTok</span></li></ol></div>
+  <div class="cols" style="grid-template-columns:minmax(0,1.1fr) minmax(0,.5fr) minmax(0,.7fr);align-items:center">
+    <div class="flowrow">
+      <div class="fbox" style="background:var(--card2)"><div class="k">Input</div><div class="v">One episode</div></div>
+      <span class="arr">→</span>
+      <div class="boxl" style="padding:clamp(10px,1.3cqw,16px)"><div class="k" style="font-family:var(--mono);font-size:clamp(8px,.85cqw,11px);letter-spacing:.14em;text-transform:uppercase;color:var(--terraH);margin-bottom:.35em">Clip bank</div><div class="v" style="font-size:clamp(12px,1.4cqw,17px);font-weight:600">7 to 10 moments</div></div>
+      <span class="arr">→</span>
+      <div style="display:flex;flex-direction:column;gap:clamp(7px,1cqw,12px);min-width:130px;flex:1">
+        <div class="fbox"><div style="font-weight:700;font-size:clamp(11px,1.25cqw,15px)">YouTube Shorts</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">Feeds the channel</div></div>
+        <div class="fbox"><div style="font-weight:700;font-size:clamp(11px,1.25cqw,15px)">Instagram Reels</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">Collab with the guest</div></div>
+        <div class="fbox"><div style="font-weight:700;font-size:clamp(11px,1.25cqw,15px)">TikTok</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">Podcast discovery</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:.6em">
+      <div style="width:clamp(78px,10cqw,128px);border:3px solid #161310;border-radius:16px;padding:6px;background:var(--card2)">
+        <div style="background:#161310;color:#EADFCD;font-size:clamp(7px,.82cqw,10px);text-align:center;padding:.5em;border-radius:7px;font-weight:600">HOOK IN SECOND 1</div>
+        <div style="aspect-ratio:9/13;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1.4em"><div style="background:var(--light);font-size:clamp(7px,.8cqw,10px);padding:.3em .6em;border-radius:5px;color:var(--ink)">Captions here</div></div>
+        <div style="background:var(--card);text-align:center;font-family:var(--mono);font-size:clamp(7px,.8cqw,10px);color:var(--muted2);padding:.5em;border-radius:7px;letter-spacing:.08em">KEEP CLEAR</div>
+      </div>
+      <div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">9:16, under 60 seconds</div>
+    </div>
+    <div><div class="proof"><div class="ss vert"><span>SS: Reel — David Haber<br>"Cold Emailed Goldman's CFO"</span></div><div class="cap">David Haber (a16z General Partner) short-form clip crossed 100K+ views.</div><div class="who">The Luba Show, our client</div></div></div>
+  </div>
+  <div class="foot">MangoFinds · 06 / 08</div>
+</section>
+
+<!-- ============ 07 THEME PAGES ============ -->
+<section class="slide">
+  <div class="head" style="max-width:100%"><div class="eyebrow">Lever 07 · Reach</div><h1 class="h1">Theme Page Syndication</h1><div class="sub" style="max-width:40em">Niche pages already own the audience. Give them clips worth posting.</div></div>
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,.44fr)">
+    <div class="flowrow" style="align-items:stretch">
+      <div class="fbox" style="background:var(--card2);align-self:center"><div class="k">Input</div><div class="v">Your show</div></div>
+      <span class="arr" style="align-self:center">→</span>
+      <div class="boxl" style="padding:clamp(10px,1.3cqw,16px);align-self:center"><div class="k" style="font-family:var(--mono);font-size:clamp(8px,.85cqw,11px);letter-spacing:.14em;text-transform:uppercase;color:var(--terraH);margin-bottom:.35em">Clip pack</div><div class="v" style="font-size:clamp(12px,1.4cqw,17px);font-weight:600">Clean clips</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">No watermark</div></div>
+      <span class="arr" style="align-self:center">→</span>
+      <div class="box" style="padding:clamp(11px,1.5cqw,18px);background:var(--card2);flex:1;min-width:230px">
+        <div class="eyebrow" style="color:var(--terraH)">Theme pages in your niche</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1cqw,12px);margin-top:.8em">
+          <div class="box" style="padding:clamp(8px,1cqw,13px)"><div style="font-weight:700;font-size:clamp(10px,1.15cqw,14px)">Founder and startup</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted)">Instagram · TikTok · X</div></div>
+          <div class="box" style="padding:clamp(8px,1cqw,13px)"><div style="font-weight:700;font-size:clamp(10px,1.15cqw,14px)">Investing and VC</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted)">Instagram · TikTok · X</div></div>
+          <div class="box" style="padding:clamp(8px,1cqw,13px)"><div style="font-weight:700;font-size:clamp(10px,1.15cqw,14px)">Tech news</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted)">Instagram · TikTok · X</div></div>
+          <div class="box" style="padding:clamp(8px,1cqw,13px)"><div style="font-weight:700;font-size:clamp(10px,1.15cqw,14px)">Business stories</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted)">Instagram · TikTok · X</div></div>
+          <div class="box" style="padding:clamp(8px,1cqw,13px)"><div style="font-weight:700;font-size:clamp(10px,1.15cqw,14px)">Career and leadership</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted)">Instagram · TikTok · X</div></div>
+          <div class="box" style="padding:clamp(8px,1cqw,13px);border-color:var(--terra)"><div style="font-weight:700;font-size:clamp(10px,1.15cqw,14px)">Your exact niche</div><div style="font-size:clamp(8px,.9cqw,11px);color:var(--muted)">Instagram · TikTok · X</div></div>
+        </div>
+        <div style="text-align:center;color:var(--acc);margin:.5em 0">↓</div>
+        <div class="box" style="padding:clamp(9px,1.2cqw,15px)"><div style="font-weight:700;font-size:clamp(11px,1.3cqw,16px)">Their followers find the host</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">Collab post or handle on screen</div></div>
+      </div>
+    </div>
+    <div class="moves" style="position:static;width:auto"><div class="lbl">The moves</div><ol><li><b>01</b><span>Map 15 to 20 pages by audience fit</span></li><li><b>02</b><span>Clean clips in their format</span></li><li><b>03</b><span>Ask for a Collab post or handle on screen</span></li></ol></div>
+  </div>
+  <div class="foot">MangoFinds · 07 / 08</div>
+</section>
+
+<!-- ============ 08 GUEST AMPLIFICATION ============ -->
+<section class="slide">
+  <div class="head" style="max-width:100%"><div class="eyebrow">Lever 08 · Reach</div><h1 class="h1">Guest Amplification</h1><div class="sub" style="max-width:40em">The guest's audience is the fastest audience you can borrow.</div></div>
+  <div style="display:flex;gap:clamp(18px,3cqw,46px);margin-top:clamp(12px,2cqw,26px)">
+    <div style="flex:1">
+      <div style="display:flex;justify-content:space-between;position:relative;margin-bottom:clamp(10px,1.4cqw,18px)">
+        <div style="position:absolute;left:5%;right:5%;top:.45em;height:2px;background:var(--acc)"></div>
+        <div style="text-align:center;position:relative"><span class="badge" style="width:.95em;height:.95em;margin-bottom:.6em"></span><div class="eyebrow" style="color:var(--muted2)">Before booking</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px)">Confirm they'll share</div></div>
+        <div style="text-align:center;position:relative"><span class="badge" style="width:.95em;height:.95em;margin-bottom:.6em"></span><div class="eyebrow" style="color:var(--muted2)">Recording day</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px)">Shoot photos for them</div></div>
+        <div style="text-align:center;position:relative"><span class="badge" style="width:.95em;height:.95em;margin-bottom:.6em"></span><div class="eyebrow" style="color:var(--muted2)">Launch day</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px)">Send the share pack</div></div>
+        <div style="text-align:center;position:relative"><span class="badge" style="width:.95em;height:.95em;margin-bottom:.6em"></span><div class="eyebrow" style="color:var(--muted2)">Week one</div><div style="font-weight:700;font-size:clamp(10px,1.2cqw,15px)">Send a fresh clip</div></div>
+      </div>
+      <div class="boxl" style="padding:clamp(14px,2cqw,26px);margin-top:clamp(10px,1.6cqw,20px)">
+        <div class="eyebrow" style="color:var(--terraH)">The share pack</div>
+        <ul class="chk" style="margin-top:1em">
+          <li><span class="ck">✓</span>Thumbnail featuring the guest</li>
+          <li><span class="ck">✓</span>3 short-form clips</li>
+          <li><span class="ck">✓</span>Images sized for each platform</li>
+          <li><span class="ck">✓</span>Captions in their voice</li>
+          <li><span class="ck">✓</span>Timestamped transcript</li>
+        </ul>
+      </div>
+    </div>
+    <div style="flex:0 0 32%;display:flex;flex-direction:column;gap:clamp(8px,1.1cqw,14px);justify-content:center">
+      <div class="box" style="padding:clamp(10px,1.3cqw,16px)"><div style="font-weight:700;font-size:clamp(11px,1.3cqw,16px)">Guest posts</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">Where they already post</div></div>
+      <div style="text-align:center;color:var(--acc)">↓</div>
+      <div class="box" style="padding:clamp(10px,1.3cqw,16px)"><div style="font-weight:700;font-size:clamp(11px,1.3cqw,16px)">Their audience</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">People who trust them</div></div>
+      <div style="text-align:center;color:var(--acc)">↓</div>
+      <div class="box" style="padding:clamp(10px,1.3cqw,16px);background:var(--card2);border-color:var(--terra)"><div style="font-weight:700;font-size:clamp(11px,1.3cqw,16px)">Your show</div><div style="font-size:clamp(8px,.95cqw,12px);color:var(--muted)">New viewers and subscribers</div></div>
+    </div>
+    <div class="moves" style="position:static;width:auto;flex:0 0 24%"><div class="lbl">The moves</div><ol><li><b>01</b><span>Confirm they'll share before booking</span></li><li><b>02</b><span>Send the pack on launch day</span></li><li><b>03</b><span>Write captions they can post as-is</span></li></ol></div>
+  </div>
+  <div class="foot">MangoFinds · 08 / 08</div>
+</section>
+
+</div></body></html>
