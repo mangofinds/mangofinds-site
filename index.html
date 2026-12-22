@@ -941,8 +941,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:clam
 .wkf{margin:0}
 .wkfv{position:relative;display:block;border-radius:20px;overflow:hidden;background:#140E0C;color:#FAF8F5}
 .wkf.tr .wkfv{aspect-ratio:16/9}.wkf.sh .wkfv{aspect-ratio:9/16}
-.wkfv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-.wkfv:hover video{transform:scale(1.03)}
+.wkfv video,.wkfv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.wkfv:hover video,.wkfv:hover img{transform:scale(1.03)}
 .wkfb{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--body);padding:10px 14px;border-radius:99px;background:rgba(17,12,10,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .wkfv:hover .wkfb,.wkfv:focus-visible .wkfb{opacity:1;transform:none}
 .wkfv:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -1612,7 +1612,7 @@ const thumb=x=>`f/w/${x.y.replace('-','_')}.jpg`;
 const yt=x=>x.f==='Short'?`https://www.youtube.com/shorts/${x.y}`:`https://www.youtube.com/watch?v=${x.y}`;
 /* add a video id here once its silent loop is in f/v/ (dashes as underscores in the file name) */
 const HAS_CLIP=[];
-const vid=(x,big)=>`<figure class="wkf ${x.f==='Short'?'sh':'tr'}${big?' big':''}"><a class="wkfv" href="${yt(x)}" target="_blank" rel="noopener" aria-label="${x.t}, ${x.f==='Short'?'short':'full episode'} on YouTube"><video muted loop playsinline autoplay preload="metadata" poster="${thumb(x)}">${HAS_CLIP.includes(x.y)?`<source src="f/v/${x.y.replace('-','_')}.mp4" type="video/mp4">`:''}</video><span class="wkfb">Watch on YouTube ${arrow}</span></a></figure>`;
+const vid=(x,big)=>`<figure class="wkf ${x.f==='Short'?'sh':'tr'}${big?' big':''}"><a class="wkfv" href="${yt(x)}" target="_blank" rel="noopener" aria-label="${x.t}, ${x.f==='Short'?'short':'full episode'} on YouTube">${HAS_CLIP.includes(x.y)?`<video muted loop playsinline preload="metadata" poster="${thumb(x)}"><source src="f/v/${x.y.replace('-','_')}.mp4" type="video/mp4"></video>`:`<img src="${thumb(x)}" alt="" loading="lazy">`}<span class="wkfb">Watch on YouTube ${arrow}</span></a></figure>`;
 const wkH=t=>`<p class="wkh"><span class="wkh-a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></span>${t}<i aria-hidden="true"></i></p>`;
 $('#wkG').innerHTML=`${wkH('Long-form content')}<div class="wkl">${vid(WK[0],1)}<div class="wkl2">${vid(WK[1])}${vid(WK[2])}</div></div>
   <div class="s2">${wkH('Short-form content')}</div><div class="wks3">${WK.slice(3).map(x=>vid(x)).join('')}</div>`;
