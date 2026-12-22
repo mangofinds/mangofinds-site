@@ -1369,6 +1369,7 @@ html[data-mode=dark] .crband{background:#4A1A17}
     <p class="bhd rv">Latest</p>
     <div class="bpgrid">
       <a class="bcard rv" href="/blog/youtube-wont-recommend-your-show/"><span class="bcv"><img alt="" src="f/b/yt-rec.jpg" loading="lazy"></span><h3>Why YouTube won’t recommend your interview show</h3><p>YouTube isn’t rating your content. It’s rating the click. Here’s what that changes.</p><span class="bm">Mok, 5 min read</span></a>
+      <a class="bcard rv" href="/blog/audio-only-podcast-youtube/"><span class="bcv"><img alt="" src="f/b/audio-only.jpg" loading="lazy"></span><h3>Audio-only podcast on YouTube: worth it?</h3><p>A static cover and a waveform keeps the lights on. It won’t grow the show.</p><span class="bm">Mok, 4 min read</span></a>
     </div>
   </div></section>
 </main>
@@ -1788,9 +1789,8 @@ document.addEventListener('click',e=>{
 
 /* ---------- light and dark ---------- */
 const modeBtn=$('#mode');
-function setMode(m,save){root.dataset.mode=m;modeBtn.setAttribute('aria-pressed',String(m==='dark'));modeBtn.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');if(save)store.set('mf-mode',m);}
-const vtAttr=root.getAttribute('data-theme');
-setMode(store.get('mf-mode')||(vtAttr==='dark'||vtAttr==='light'?vtAttr:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')));
+function setMode(m){root.dataset.mode=m;modeBtn.setAttribute('aria-pressed',String(m==='dark'));modeBtn.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}
+setMode('light'); /* every visit opens light; the toggle is for this visit only */
 /* the sweep: dark is drawn in from the left behind a soft, glowing edge, and recedes the same way */
 const glow=document.createElement('div');glow.id='sweepGlow';glow.setAttribute('aria-hidden','true');const band=document.createElement('i');glow.appendChild(band);
 const vtStyle=document.createElement('style');document.head.appendChild(vtStyle);
